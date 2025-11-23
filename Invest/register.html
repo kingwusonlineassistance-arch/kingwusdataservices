@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investment Account Registration</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- intl-tel-input -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Ultra-modern gradient and styling */
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #3b82f6;
+    }
+    .input-field {
+      transition: all 0.3s ease;
+      border-color: #e5e7eb;
+      border-width: 2px;
+    }
+    .input-field:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    .ref-option {
+      @apply py-3 font-bold text-center cursor-pointer rounded-lg text-white shadow-md hover:scale-105 transition-all duration-300;
+      border: 2px solid white;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+    /* Unique colors for referral codes */
+    .ref-option:nth-child(1) { background: linear-gradient(135deg, #ef4444, #f87171); }
+    .ref-option:nth-child(2) { background: linear-gradient(135deg, #f97316, #fb923c); }
+    .ref-option:nth-child(3) { background: linear-gradient(135deg, #eab308, #fde047); }
+    .ref-option:nth-child(4) { background: linear-gradient(135deg, #22c55e, #86efac); }
+    .ref-option:nth-child(5) { background: linear-gradient(135deg, #06b6d4, #67e8f9); }
+    .ref-option:nth-child(6) { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+    .ref-option.selected {
+      transform: scale(1.1);
+      border: 2px solid #fde047;
+    }
+    /* Button styling */
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-2px);
+    }
+    /* Modal animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-content {
+      animation: fadeIn 0.3s ease-out;
+    }
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .ref-option {
+        height: 60px;
+        font-size: 0.95rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .card-shadow {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body class="gradient-bg flex items-center justify-center min-h-screen font-sans p-4">
+  <div class="bg-white rounded-2xl card-shadow p-8 w-full max-w-md">
+    <div class="text-center mb-8">
+      <i class="fa fa-chart-line text-5xl text-indigo-600 mb-4"></i>
+      <h3 class="text-3xl font-bold text-gray-800">Create Investment Account</h3>
+      <p class="text-gray-500 mt-2">Join thousands of investors growing their wealth</p>
+    </div>
+    <form id="registerForm" action="register.php" method="POST" class="space-y-5">
+      <!-- Email -->
+      <div class="relative">
+        <i class="fa fa-envelope input-icon"></i>
+        <input type="email" name="email" placeholder="Email Address" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+      </div>
+      <!-- Phone -->
+      <div class="relative">
+        <i class="fa fa-phone input-icon"></i>
+        <input type="tel" id="phone" placeholder="Phone Number" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+      </div>
+      <!-- Telegram -->
+      <div class="relative">
+        <i class="fa-brands fa-telegram input-icon"></i>
+        <input type="tel" id="telegram" placeholder="Telegram Number" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+      </div>
+      <!-- Password -->
+      <div class="relative">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="password" name="password" id="password" placeholder="Create Password (8+ chars)" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+        <span class="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer password-toggle">
+          <i class="fa fa-eye text-gray-500"></i>
+        </span>
+      </div>
+      <!-- Confirm Password -->
+      <div class="relative">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="password" name="repassword" id="repassword" placeholder="Confirm Password" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+        <span class="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer password-toggle">
+          <i class="fa fa-eye text-gray-500"></i>
+        </span>
+      </div>
+      <!-- Referral (Required) -->
+      <div class="relative">
+        <i class="fa fa-link input-icon"></i>
+        <input type="text" id="referral" name="referral_code" placeholder="Referral Code" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+      </div>
+      <!-- Generate Referral Codes Button -->
+      <button type="button" id="generateReferral"
+        class="w-full btn-primary text-white py-3 rounded-lg mt-3 transition duration-300">
+        Generate Referral Codes
+      </button>
+      <!-- Referral Codes Container -->
+      <div id="refOptions" class="grid grid-cols-3 gap-3 mt-4"></div>
+      <!-- Submit Button -->
+      <button type="submit" id="submitBtn"
+        class="w-full btn-primary text-white py-3 rounded-lg mt-2 transition duration-300">
+        Register Now
+      </button>
+    </form>
+    <p class="text-center mt-6 text-gray-500">
+      Already have an account?
+      <a href="login.html" class="text-indigo-600 font-semibold hover:underline">Login</a>
+    </p>
+  </div>
+
+  <!-- Bootstrap 5 Modal for Success/Error -->
+  <div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-lg shadow-lg p-6">
+        <div class="modal-body text-center">
+          <div id="modalIcon" class="text-5xl mb-4"></div>
+          <h5 id="modalTitle" class="text-2xl font-bold mb-3"></h5>
+          <p id="modalMessage" class="text-gray-600 text-lg"></p>
+        </div>
+        <div class="modal-footer border-0 justify-center">
+          <button type="button" class="btn btn-primary px-6 py-2" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Initialize phone inputs
+    const phoneInput = intlTelInput(document.querySelector("#phone"), {
+      initialCountry: "gh",
+      separateDialCode: true,
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+    });
+    const telegramInput = intlTelInput(document.querySelector("#telegram"), {
+      initialCountry: "gh",
+      separateDialCode: true,
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+    });
+
+    // Country-specific lengths
+    const countryRules = {
+      "233": 9, // Ghana
+      "1": 10,   // USA
+      "44": 10   // UK
+    };
+
+    // Password toggle
+    $(".password-toggle").click(function() {
+      const input = $(this).siblings('input');
+      const icon = $(this).find('i');
+      if (input.attr("type") === "password") {
+        input.attr("type", "text");
+        icon.removeClass("fa-eye").addClass("fa-eye-slash");
+      } else {
+        input.attr("type", "password");
+        icon.removeClass("fa-eye-slash").addClass("fa-eye");
+      }
+    });
+
+    // Generate referral codes
+    $("#generateReferral").click(function() {
+      const container = $("#refOptions");
+      container.empty();
+      for (let i = 0; i < 6; i++) {
+        const code = Math.floor(100000 + Math.random() * 900000);
+        container.append(`<div class="ref-option" data-code="${code}">${code}</div>`);
+      }
+    });
+
+    // Select referral code
+    $(document).on("click", ".ref-option", function() {
+      $(".ref-option").removeClass("selected");
+      $(this).addClass("selected");
+      $("#referral").val($(this).data("code"));
+    });
+
+    // Form submission
+    $("#registerForm").on("submit", function(e) {
+      e.preventDefault();
+      const form = $(this);
+      const phoneFull = phoneInput.getNumber();
+      const phoneCC = phoneInput.getSelectedCountryData().dialCode;
+      const phoneLocal = phoneFull.replace("+" + phoneCC, '');
+      const telegramFull = telegramInput.getNumber();
+      const telegramCC = telegramInput.getSelectedCountryData().dialCode;
+      const telegramLocal = telegramFull.replace("+" + telegramCC, '');
+
+      // Simple validation
+      if ($("#password").val() !== $("#repassword").val()) {
+        showModal(false, "Passwords do not match!");
+        return;
+      }
+
+      // Append hidden fields
+      form.append(`<input type="hidden" name="phone_local" value="${phoneLocal}">`);
+      form.append(`<input type="hidden" name="phone_cc" value="${phoneCC}">`);
+      form.append(`<input type="hidden" name="telegram_local" value="${telegramLocal}">`);
+      form.append(`<input type="hidden" name="telegram_cc" value="${telegramCC}">`);
+
+      // Simulate submission
+      showModal(true, "Registration successful! Redirecting to login...");
+      setTimeout(() => { form.unbind('submit').submit(); }, 1500);
+    });
+
+    // Show modal
+    function showModal(isSuccess, message) {
+      const modal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+      const icon = isSuccess
+        ? '<i class="fa fa-check-circle text-green-500"></i>'
+        : '<i class="fa fa-exclamation-circle text-red-500"></i>';
+      const title = isSuccess ? 'Success!' : 'Error!';
+      $("#modalIcon").html(icon);
+      $("#modalTitle").text(title);
+      $("#modalMessage").text(message);
+      modal.show();
+    }
+  </script>
+</body>
+</html>
+
+

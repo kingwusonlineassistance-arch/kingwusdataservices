@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- intl-tel-input -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Ultra-modern gradient and styling */
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #3b82f6;
+    }
+    .input-field {
+      transition: all 0.3s ease;
+      border-color: #e5e7eb;
+      border-width: 2px;
+    }
+    .input-field:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    /* Button styling */
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      transform: translateY(-2px);
+    }
+    /* Tab buttons */
+    .tab-button {
+      @apply p-3 font-semibold rounded-lg text-gray-700 transition-all duration-300 transform shadow-sm flex items-center justify-center gap-2 border border-gray-200;
+      width: 48%;
+      background: white;
+    }
+    .tab-button.active {
+      background: #f3f4f6;
+      border-color: #3b82f6;
+      color: #3b82f6;
+      transform: scale(1.02);
+    }
+    /* Error styling */
+    .input-error {
+      border-color: #ef4444 !important;
+    }
+    .error-text {
+      color: #ef4444;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body class="gradient-bg flex items-center justify-center min-h-screen font-sans p-4">
+  <div class="bg-white rounded-2xl card-shadow p-8 w-full max-w-md">
+    <div class="text-center mb-8">
+      <i class="fa fa-shield-alt text-5xl text-indigo-600 mb-4"></i>
+      <h3 class="text-3xl font-bold text-gray-800">Welcome Back</h3>
+      <p class="text-gray-500 mt-2">Login to your investment account</p>
+    </div>
+    <!-- Login Switch -->
+    <div class="flex justify-between mb-7">
+      <button id="emailTabBtn" type="button" class="tab-button active">
+        <i class="fa fa-envelope text-lg"></i> Email
+      </button>
+      <button id="phoneTabBtn" type="button" class="tab-button">
+        <i class="fa fa-phone text-lg"></i> Phone
+      </button>
+    </div>
+    <!-- Email Login Form -->
+    <form id="emailLoginForm" action="login.php" method="POST" class="space-y-5">
+      <div class="relative">
+        <i class="fa fa-envelope input-icon"></i>
+        <input type="email" name="email" id="loginEmail" placeholder="Email Address" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+        <p id="emailError" class="error-text hidden mt-1">Enter a valid email</p>
+      </div>
+      <div class="relative">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="password" name="password" id="emailPassword" placeholder="Password" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+        <span class="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer password-toggle">
+          <i class="fa fa-eye text-gray-500"></i>
+        </span>
+      </div>
+      <button type="submit"
+        class="w-full btn-primary text-white py-3 rounded-lg mt-2 transition duration-300">
+        Login
+      </button>
+    </form>
+    <!-- Phone Login Form -->
+    <form id="phoneLoginForm" action="login.php" method="POST" class="space-y-5 hidden">
+      <div class="relative">
+        <i class="fa fa-phone input-icon"></i>
+        <input type="tel" name="phone" id="loginPhone" placeholder="Phone Number" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+        <p id="phoneError" class="error-text hidden mt-1">Invalid phone number</p>
+      </div>
+      <div class="relative">
+        <i class="fa fa-lock input-icon"></i>
+        <input type="password" name="password" id="phonePassword" placeholder="Password" required
+          class="input-field w-full pl-10 h-12 rounded-lg focus:outline-none" />
+        <span class="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer password-toggle">
+          <i class="fa fa-eye text-gray-500"></i>
+        </span>
+      </div>
+      <button type="submit"
+        class="w-full btn-primary text-white py-3 rounded-lg mt-2 transition duration-300">
+        Login
+      </button>
+    </form>
+    <p class="text-center mt-6 text-gray-500">
+      Need an account?
+      <a href="register.html" class="text-indigo-600 font-semibold hover:underline">Register</a>
+    </p>
+  </div>
+  <!-- Bootstrap 5 Modal for Success/Error -->
+  <div class="modal fade" id="feedbackModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-lg shadow-lg p-6">
+        <div class="modal-body text-center">
+          <div id="modalIcon" class="text-5xl mb-4"></div>
+          <h5 id="modalTitle" class="text-2xl font-bold mb-3"></h5>
+          <p id="modalMessage" class="text-gray-600 text-lg"></p>
+        </div>
+        <div class="modal-footer border-0 justify-center">
+          <button type="button" class="btn btn-primary px-6 py-2" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Initialize phone input
+    const phoneInput = intlTelInput(document.querySelector("#loginPhone"), {
+      initialCountry: "gh",
+      separateDialCode: true,
+      utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+    });
+    // Toggle Login Forms
+    $("#emailTabBtn").click(function() {
+      $("#emailLoginForm").removeClass("hidden");
+      $("#phoneLoginForm").addClass("hidden");
+      $(this).addClass("active");
+      $("#phoneTabBtn").removeClass("active");
+    });
+    $("#phoneTabBtn").click(function() {
+      $("#phoneLoginForm").removeClass("hidden");
+      $("#emailLoginForm").addClass("hidden");
+      $(this).addClass("active");
+      $("#emailTabBtn").removeClass("active");
+    });
+    // Password toggle
+    $(".password-toggle").click(function() {
+      const input = $(this).siblings('input');
+      const icon = $(this).find('i');
+      if (input.attr("type") === "password") {
+        input.attr("type", "text");
+        icon.removeClass("fa-eye").addClass("fa-eye-slash");
+      } else {
+        input.attr("type", "password");
+        icon.removeClass("fa-eye-slash").addClass("fa-eye");
+      }
+    });
+    // Email validation
+    $("#loginEmail").on("input", function() {
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($(this).val());
+      $("#emailError").toggleClass("hidden", valid);
+      $(this).toggleClass("input-error", !valid);
+    });
+    // Phone validation
+    $("#loginPhone").on("input", function() {
+      const valid = phoneInput.isValidNumber();
+      $("#phoneError").toggleClass("hidden", valid);
+      $(this).toggleClass("input-error", !valid);
+    });
+    // Form submission
+    $("#emailLoginForm, #phoneLoginForm").on("submit", function(e) {
+      e.preventDefault();
+      const form = $(this);
+      const formData = form.serialize();
+      $.ajax({
+        url: "login.php",
+        type: "POST",
+        data: formData,
+        dataType: "json",
+        success: function(response) {
+          if (response.success) {
+            showModal(true, "Login successful! Redirecting...");
+            setTimeout(() => {
+              window.location.href = "index.html";
+            }, 1500);
+          } else {
+            showModal(false, response.message || "Login failed. Please try again.");
+          }
+        },
+        error: function() {
+          showModal(false, "An error occurred. Please try again.");
+        }
+      });
+    });
+    // Show modal
+    function showModal(isSuccess, message) {
+      const modal = new bootstrap.Modal(document.getElementById('feedbackModal'));
+      const icon = isSuccess
+        ? '<i class="fa fa-check-circle text-green-500"></i>'
+        : '<i class="fa fa-exclamation-circle text-red-500"></i>';
+      const title = isSuccess ? 'Success!' : 'Error!';
+      $("#modalIcon").html(icon);
+      $("#modalTitle").text(title);
+      $("#modalMessage").text(message);
+      modal.show();
+    }
+  </script>
+</body>
+</html>

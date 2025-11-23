@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Referrals</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Modern gradient and styling */
+    .gradient-bg {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+    }
+    .card-shadow {
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .referral-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+    .referral-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+    .referral-badge {
+      font-size: 0.875rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+    }
+    .referral-badge.success {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+    .referral-badge.pending {
+      background-color: #fef3c7;
+      color: #92400e;
+    }
+    /* Responsive table */
+    .table-responsive {
+      overflow-x: auto;
+    }
+    @media (max-width: 768px) {
+      .referral-card {
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body class="gradient-bg min-h-screen font-sans p-4">
+  <!-- Navigation -->
+  <nav class="bg-white/90 backdrop-blur-sm shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex justify-between items-center">
+        <a href="dashboard.html" class="flex items-center space-x-2">
+          <i class="fa fa-chart-line text-2xl text-indigo-600"></i>
+          <span class="text-xl font-bold text-gray-800">InvestPlatform</span>
+        </a>
+        <div class="flex items-center space-x-4">
+          <a href="referrals.html" class="text-indigo-600 font-medium">My Referrals</a>
+          <a href="profile.html" class="text-gray-600 hover:text-indigo-600">
+            <i class="fa fa-user-circle text-xl"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container mx-auto px-4 py-10">
+    <div class="bg-white rounded-2xl card-shadow p-6 md:p-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800 mb-2">My Referrals</h2>
+          <p class="text-gray-500">Track and manage your referral network</p>
+        </div>
+        <div class="mt-4 md:mt-0">
+          <div class="bg-indigo-50 rounded-lg p-4">
+            <p class="text-sm text-indigo-600 font-medium">Total Referrals</p>
+            <p class="text-3xl font-bold text-indigo-800" id="totalReferrals">0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referral Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-green-50 rounded-lg p-4">
+          <p class="text-sm text-green-600 font-medium">Active Referrals</p>
+          <p class="text-2xl font-bold text-green-800" id="activeReferrals">0</p>
+        </div>
+        <div class="bg-yellow-50 rounded-lg p-4">
+          <p class="text-sm text-yellow-600 font-medium">Pending Referrals</p>
+          <p class="text-2xl font-bold text-yellow-800" id="pendingReferrals">0</p>
+        </div>
+        <div class="bg-blue-50 rounded-lg p-4">
+          <p class="text-sm text-blue-600 font-medium">Total Earnings</p>
+          <p class="text-2xl font-bold text-blue-800" id="totalEarnings">$0.00</p>
+        </div>
+        <div class="bg-purple-50 rounded-lg p-4">
+          <p class="text-sm text-purple-600 font-medium">Conversion Rate</p>
+          <p class="text-2xl font-bold text-purple-800" id="conversionRate">0%</p>
+        </div>
+      </div>
+
+      <!-- Referral List -->
+      <div class="mb-8">
+        <h3 class="text-xl font-semibold text-gray-700 mb-4">Referral List</h3>
+        <div class="table-responsive">
+          <table class="w-full table-auto">
+            <thead>
+              <tr class="bg-gray-50">
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date Joined</th>
+              </tr>
+            </thead>
+            <tbody id="referralList">
+              <!-- Referral rows will be inserted here dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Referral Link -->
+      <div class="bg-indigo-50 rounded-lg p-6">
+        <h3 class="text-xl font-semibold text-gray-700 mb-3">Your Referral Link</h3>
+        <div class="flex items-center space-x-3">
+          <input type="text" id="referralLink" readonly
+            class="flex-1 px-4 py-2 border border-indigo-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+            value="http://localhost/invest/register.html?ref=YOUR_REFERRAL_CODE">
+          <button id="copyLink" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition">
+            <i class="fa fa-copy mr-2"></i> Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mock data for referrals (replace with actual API call)
+    const mockReferrals = [
+      { name: "John Doe", email: "john@example.com", phone: "+1234567890", status: "success", date: "2023-10-15" },
+      { name: "Jane Smith", email: "jane@example.com", phone: "+1987654321", status: "pending", date: "2023-10-10" },
+      { name: "Alex Johnson", email: "alex@example.com", phone: "+4412345678", status: "success", date: "2023-09-28" },
+      { name: "Maria Garcia", email: "maria@example.com", phone: "+3465432198", status: "pending", date: "2023-09-25" },
+      { name: "Chen Wei", email: "chen@example.com", phone: "+861357924680", status: "success", date: "2023-09-20" }
+    ];
+
+    // Populate referral list
+    function populateReferrals() {
+      const referralList = $("#referralList");
+      referralList.empty();
+
+      mockReferrals.forEach(referral => {
+        const statusBadge = referral.status === "success"
+          ? '<span class="referral-badge success">Active</span>'
+          : '<span class="referral-badge pending">Pending</span>';
+
+        referralList.append(`
+          <tr class="referral-card hover:bg-gray-50">
+            <td class="px-4 py-4 whitespace-nowrap">${referral.name}</td>
+            <td class="px-4 py-4 whitespace-nowrap">${referral.email}</td>
+            <td class="px-4 py-4 whitespace-nowrap">${referral.phone}</td>
+            <td class="px-4 py-4 whitespace-nowrap">${statusBadge}</td>
+            <td class="px-4 py-4 whitespace-nowrap">${referral.date}</td>
+          </tr>
+        `);
+      });
+
+      // Update stats
+      const total = mockReferrals.length;
+      const active = mockReferrals.filter(r => r.status === "success").length;
+      const pending = total - active;
+      const conversionRate = total > 0 ? Math.round((active / total) * 100) : 0;
+
+      $("#totalReferrals").text(total);
+      $("#activeReferrals").text(active);
+      $("#pendingReferrals").text(pending);
+      $("#conversionRate").text(`${conversionRate}%`);
+    }
+
+    // Copy referral link
+    $("#copyLink").click(function() {
+      const link = $("#referralLink");
+      link.select();
+      document.execCommand("copy");
+      $(this).html('<i class="fa fa-check mr-2"></i> Copied!').prop("disabled", true);
+      setTimeout(() => {
+        $(this).html('<i class="fa fa-copy mr-2"></i> Copy').prop("disabled", false);
+      }, 2000);
+    });
+
+    // Initialize
+    $(document).ready(function() {
+      populateReferrals();
+    });
+  </script>
+</body>
+</html>
